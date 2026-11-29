@@ -284,14 +284,18 @@ def fit(im, size, frame=True):
     return canvas
 
 
-def save(im, path, fmt, kept):
+def save(im, out, reldir, stem, fmt, kept):
+    """Write the thumbnail as <stem>-<content hash>.<fmt>, so a changed image gets a new URL and beats caches."""
     buf = io.BytesIO()
     if fmt == "png":
         im.quantize(colors=160, method=Image.FASTOCTREE, dither=Image.NONE).save(buf, "PNG", optimize=True) \
             if im.getchannel("A").getextrema()[0] == 255 else im.save(buf, "PNG", optimize=True)
     else:
         im.save(buf, "WEBP", quality=82, method=6)
-    write_bytes(path, buf.getvalue(), kept)
+    data = buf.getvalue()
+    rel = f"{reldir}/{stem}-{hashlib.sha1(data).hexdigest()[:8]}.{fmt}"
+    write_bytes(out / rel, data, kept)
+    return rel
 
 
 def tail_id(url):
@@ -472,9 +476,9 @@ def ms_group(title):
     return MS_OTHER
 
 
-def picture(name, alt, width="100%"):
-    return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">\n'
-            f'<img src="assets/{name}-light.svg" alt="{esc(alt)}" width="{width}">\n</picture>')
+def picture(dark, light, alt, width="100%"):
+    return (f'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="{dark}">\n'
+            f'<img src="{light}" alt="{esc(alt)}" width="{width}">\n</picture>')
 
 
 def section(plat, rows, kind, note, noun):
@@ -535,26 +539,28 @@ def build(out):
         plat = r["platform"]
         kind = "icon" if plat in COMPACT else "badge"
         key = r["title"] if plat in COMPACT else r["url"]
-        name = f'{slug(r["title"])}-{hashlib.sha1((key + r["title"]).encode()).hexdigest()[:6]}.webp'
-        rel = f"badges/{plat}/{name}"
-        dst = out / rel
+        stem = f'{slug(r["title"])}-{hashlib.sha1((key + r["title"]).encode()).hexdigest()[:6]}'
+        reldir = f"badges/{plat}"
         src = source_for(r, ms)
         size = ICON_CANVAS if kind == "icon" else BADGE_CANVAS
+        rel = None
         if src is not None:
             try:
-                save(fit(crop_cert(load_image(src), plat), size, frame=kind != "icon"), dst, "webp", kept)
+                rel = save(fit(crop_cert(load_image(src), plat), size, frame=kind != "icon"), out, reldir, stem, "webp", kept)
             except Exception as exc:  # unreadable source falls through to an existing copy or the placeholder
                 print(f"warn: {src}: {exc}", file=sys.stderr)
-                src = None
-        if src is None and dst.exists():
-            kept.add(dst.resolve())
-        elif src is None:
-            if plat in SKIP_WITHOUT_IMAGE:
+        if rel is None:
+            old = sorted((out / reldir).glob(stem + "-*.webp"))
+            if old:
+                kept.add(old[-1].resolve())
+                rel = f"{reldir}/{old[-1].name}"
+            elif plat in SKIP_WITHOUT_IMAGE:
                 print("skip (no image):", plat, r["title"], file=sys.stderr)
                 return None
-            tile = load_image_from_svg(tile_svg(ORDER.index(plat) if plat in ORDER else 0, MONO.get(plat, name_of(plat)[:2].upper())))
-            save(fit(tile, size, frame=False), dst, "webp", kept)
-            print("note: placeholder badge for", plat, r["title"], file=sys.stderr)
+            else:
+                tile = load_image_from_svg(tile_svg(ORDER.index(plat) if plat in ORDER else 0, MONO.get(plat, name_of(plat)[:2].upper())))
+                rel = save(fit(tile, size, frame=False), out, reldir, stem, "webp", kept)
+                print("note: placeholder badge for", plat, r["title"], file=sys.stderr)
         return dict(r, href=r["url"], thumb=rel, kind=kind)
 
     by_plat = {}
@@ -568,8 +574,7 @@ def build(out):
         plat = r["platform"]
         base = r["pdf"].stem
         copy_file(r["pdf"], out / "certificates" / plat / r["pdf"].name, kept)
-        rel = f"badges/{plat}/{base}.png"
-        save(fit(load_image(r["pdf"]), PDF_CANVAS), out / rel, "png", kept)
+        rel = save(fit(load_image(r["pdf"]), PDF_CANVAS), out, f"badges/{plat}", base, "png", kept)
         pdf_by.setdefault(plat, []).append(
             dict(r, href=f"certificates/{plat}/{r['pdf'].name}", thumb=rel, kind="pdf"))
 
@@ -580,12 +585,15 @@ def build(out):
     latest = max(r["_date"] for v in by_plat.values() for r in v if r["_date"])
 
     # --- art
+    head = {}
     for tag, pal in (("light", LIGHT), ("dark", DARK)):
-        write_text(out / f"assets/header-{tag}.svg", header_svg(pal, total, len(v_plats) + len(p_plats)), kept)
+        svg = header_svg(pal, total, len(v_plats) + len(p_plats))
+        head[tag] = f"assets/header-{tag}-{hashlib.sha1(svg.encode()).hexdigest()[:8]}.svg"
+        write_text(out / head[tag], svg, kept)
 
     # --- README
     grand = total + npdf
-    md = [picture("header", f"Certifications of {OWNER}"), "", "# Certifications", "",
+    md = [picture(head["dark"], head["light"], f"Certifications of {OWNER}"), "", "# Certifications", "",
           f'{grand} certificates and credentials in all. {total} open a public verification page at the issuer. '
           f'The other {npdf} come from issuers with no public page, so they link to the certificate PDF. '
           f'The same record lives on my <a href="{LIVE_WALL}">live badge wall</a>.', "",
