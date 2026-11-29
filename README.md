@@ -1,16 +1,16 @@
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark-6c1445f1.svg">
-<source media="(max-width: 600px)" srcset="assets/header-narrow-light-14eb0c2a.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-c92ef76e.svg">
-<img src="assets/header-light-0125e081.svg" alt="Certifications of Jeremy “ShoeMoney” Schoemaker" width="100%">
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark-109eb9c1.svg">
+<source media="(max-width: 600px)" srcset="assets/header-narrow-light-9c227725.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-32c1e842.svg">
+<img src="assets/header-light-ec0ffd99.svg" alt="Certifications of Jeremy “ShoeMoney” Schoemaker" width="100%">
 </picture>
 
 # Certifications
 
-553 certificates and credentials in all, 512 with a public verification page at the issuer and 41 as certificate PDFs. The same record lives on my <a href="https://shoemoney.com/#certificates">live badge wall</a>.
+558 certificates and credentials in all, 517 with a public verification page at the issuer and 41 as certificate PDFs. The same record lives on my <a href="https://shoemoney.com/#certificates">live badge wall</a>.
 
 <p align="center">
-<img alt="512 verified credentials" src="https://img.shields.io/badge/verified%20credentials-512-3D3BC4?style=for-the-badge&labelColor=17163F">
+<img alt="517 verified credentials" src="https://img.shields.io/badge/verified%20credentials-517-3D3BC4?style=for-the-badge&labelColor=17163F">
 <img alt="41 certificates" src="https://img.shields.io/badge/certificates-41-E8A317?style=for-the-badge&labelColor=17163F">
 <img alt="Nov 2026 latest" src="https://img.shields.io/badge/latest-Nov%202026-0E8A8C?style=for-the-badge&labelColor=17163F">
 </p>
@@ -18,7 +18,7 @@
 <details>
 <summary><b>Browse all 21 issuers</b></summary>
 <br>
-<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(28) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(40) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(20) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(100) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#f5-nginx">F5&nbsp;NGINX</a>&nbsp;(1) · <a href="#mongodb-university">MongoDB&nbsp;University</a>&nbsp;(7)</p>
+<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(28) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(40) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(20) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(100) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#f5-nginx">F5&nbsp;NGINX</a>&nbsp;(1) · <a href="#mongodb-university">MongoDB&nbsp;University</a>&nbsp;(12)</p>
 <p><b>Certificates (PDF)</b><br><a href="#elastic">Elastic</a>&nbsp;(35) · <a href="#palo-alto-networks">Palo&nbsp;Alto&nbsp;Networks</a>&nbsp;(6)</p>
 </details>
 
@@ -792,20 +792,25 @@
 
 ### MongoDB University
 
-<sub>7 credentials&nbsp;·&nbsp;Nov 2026</sub>
+<sub>12 credentials&nbsp;·&nbsp;Nov 2026</sub>
 
 <table>
 <tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/e4d3611d-978e-4c69-9958-8c2a87e42802"><img src="badges/mongodb/agility-and-velocity-how-mongodb-helps-deliv-dded04-4b1bcec6.webp" width="140" alt="Agility and Velocity: How MongoDB Helps Deliver New Features Faster, MongoDB University"></a><br><a href="https://www.credly.com/badges/e4d3611d-978e-4c69-9958-8c2a87e42802"><b>Agility and Velocity</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/0b8090b8-8e74-46db-8fee-1e5f532368f0"><img src="badges/mongodb/ai-and-innovation-how-mongodb-enables-a-resi-244a87-72f0f65e.webp" width="140" alt="AI and Innovation: How MongoDB Enables a Resilient AI Strategy, MongoDB University"></a><br><a href="https://www.credly.com/badges/0b8090b8-8e74-46db-8fee-1e5f532368f0"><b>AI and Innovation</b></a><br><sub>29 Nov 2026</sub></td></tr>
-<tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><img src="badges/mongodb/building-ai-agents-with-mongodb-571624-da215e15.webp" width="140" alt="Building AI Agents with MongoDB, MongoDB University"></a><br><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><b>Building AI Agents with MongoDB</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744"><img src="badges/mongodb/mongodb-9-0-overview-4d8e63-0428e22b.webp" width="140" alt="MongoDB 9.0 Overview, MongoDB University"></a><br><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744"><b>MongoDB 9.0 Overview</b></a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><img src="badges/mongodb/building-ai-agents-with-mongodb-571624-da215e15.webp" width="140" alt="Building AI Agents with MongoDB, MongoDB University"></a><br><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><b>Building AI Agents with MongoDB</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/2b266878-40f0-43f7-93b9-737368d1d2ef"><img src="badges/mongodb/data-resilience-in-mongodb-atlas-7fcebc-69b602fa.webp" width="140" alt="Data Resilience in MongoDB Atlas, MongoDB University"></a><br><a href="https://www.credly.com/badges/2b266878-40f0-43f7-93b9-737368d1d2ef"><b>Data Resilience in MongoDB Atlas</b></a><br><sub>29 Nov 2026</sub></td></tr>
 </table>
 
 <details>
-<summary><b>Show the other 3 credentials</b></summary>
+<summary><b>Show the other 8 credentials</b></summary>
 <br>
 <table>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/8381cdcf-1fff-4c97-aaa5-77a0dfa722bc"><img src="badges/mongodb/data-resilience-in-mongodb-self-managed-depl-f24d73-m-608c89f3.webp" width="40" alt="Data Resilience in MongoDB Self-Managed Deployments, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/8381cdcf-1fff-4c97-aaa5-77a0dfa722bc">Data Resilience in MongoDB Self-Managed Deployments</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/1e516779-ea98-4f87-b871-bb1d43e7aa24"><img src="badges/mongodb/evaluating-an-agentic-platform-with-mongodb-3b8399-m-8d2b6c15.webp" width="40" alt="Evaluating an Agentic Platform with MongoDB, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/1e516779-ea98-4f87-b871-bb1d43e7aa24">Evaluating an Agentic Platform with MongoDB</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744"><img src="badges/mongodb/mongodb-9-0-overview-4d8e63-m-f443e7e6.webp" width="40" alt="MongoDB 9.0 Overview, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744">MongoDB 9.0 Overview</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/752e38e3-d1f1-47e1-bc2c-cce932e74028/public_url"><img src="badges/mongodb/mongodb-overview-core-concepts-and-architect-db177a-m-7e81150c.webp" width="40" alt="MongoDB Overview: Core Concepts and Architecture, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/752e38e3-d1f1-47e1-bc2c-cce932e74028/public_url">MongoDB Overview: Core Concepts and Architecture</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/a11933d8-f13b-4f1d-99f5-480489b0b2fe"><img src="badges/mongodb/reliability-and-availability-how-mongodb-ens-e31683-m-298cb964.webp" width="40" alt="Reliability and Availability: How MongoDB ensures Business Continuity, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/a11933d8-f13b-4f1d-99f5-480489b0b2fe">Reliability and Availability: How MongoDB ensures Business Continuity</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/243c32f5-475e-48fa-b66c-4e9f3e074fd3"><img src="badges/mongodb/retrieval-evaluation-6be48a-m-17df8c48.webp" width="40" alt="Retrieval Evaluation, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/243c32f5-475e-48fa-b66c-4e9f3e074fd3">Retrieval Evaluation</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/568bf2ee-52b7-4a72-85c7-23d469476470"><img src="badges/mongodb/scale-and-adapt-how-mongodb-future-proofs-yo-2f6fa3-m-32755375.webp" width="40" alt="Scale and Adapt: How MongoDB future-proofs your business for massive growth, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/568bf2ee-52b7-4a72-85c7-23d469476470">Scale and Adapt: How MongoDB future-proofs your business for massive growth</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/76369ecd-f486-49a3-8f41-2c192b342e29"><img src="badges/mongodb/securing-mongodb-atlas-networking-6125d2-m-be00b5eb.webp" width="40" alt="Securing MongoDB Atlas Networking, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/76369ecd-f486-49a3-8f41-2c192b342e29">Securing MongoDB Atlas Networking</a><br><sub>29 Nov 2026</sub></td></tr>
 </table>
 </details>
 
