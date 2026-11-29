@@ -64,7 +64,7 @@ BADGE_CANVAS = (320, 224)          # shown at half size
 PDF_CANVAS = (320, 224)
 ICON_CANVAS = (96, 96)
 SHOW = {"badge": 140, "pdf": 150, "icon": 32, "small": 64, "tiny": 36}
-GROUP_MAX = 24                     # larger Microsoft groups are split into parts
+GROUP_MAX = 20                     # larger Microsoft groups are split into parts
 
 LIGHT = dict(bg="#F4F2FB", bg2="#E9E6F7", ink="#17163F", sub="#5A5880", line="#B9B4E2", main="#3D3BC4",
              accent="#E8A317", eyebrow="#3D3BC4", disc="#FFFFFF")
@@ -449,8 +449,8 @@ def compact_rows(rows, kind, width="small"):
         alt = f'{display_title(r["title"])}, {name_of(r["platform"])}'
         lines.append(
             f'<tr><td valign="middle"><a href="{href}">{img_tag(r["thumb"], SHOW[width], alt)}</a>&nbsp;'
-            f'<a href="{href}">{esc(display_title(r["title"]))}</a><br>'
-            f'<sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td></tr>')
+            f'<a href="{href}">{esc(display_title(r["title"]))}</a>'
+            f'{" <sub>" + day(r["_date"]) + "</sub>" if r["_date"] else ""}</td></tr>')
     lines.append("</table>")
     return "\n".join(lines)
 
