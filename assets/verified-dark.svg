@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 110" width="1280" height="110" role="img" aria-label="Verified at the issuer, 405 credentials">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 110" width="1280" height="110" role="img" aria-label="Verified at the issuer, 412 credentials">
 <defs><clipPath id="c"><rect width="1280" height="110" rx="18"/></clipPath>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15143A"/><stop offset="1" stop-color="#0D0C24"/></linearGradient></defs>
 <g clip-path="url(#c)">
@@ -9,6 +9,6 @@
 <rect x="48" y="26" width="5" height="46" fill="#FFC247"/>
 <text x="72" y="52" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-size="36" font-weight="700" fill="#EDEBFF">Verified at the issuer</text>
 <text x="72" y="74" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="3" fill="#A5A2D0">EACH ONE OPENS ITS PUBLIC VERIFICATION PAGE</text>
-<text x="1120" y="64" text-anchor="end" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-size="38" font-style="italic" fill="#8E8CFF">405 credentials</text>
+<text x="1120" y="64" text-anchor="end" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-size="38" font-style="italic" fill="#8E8CFF">412 credentials</text>
 </g>
 </svg>
