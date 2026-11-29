@@ -63,7 +63,7 @@ COLS = 3
 BADGE_CANVAS = (288, 192)          # shown at half size
 PDF_CANVAS = (360, 240)
 ICON_CANVAS = (96, 96)
-SHOW = {"badge": 144, "pdf": 180, "icon": 44}
+SHOW = {"badge": 144, "pdf": 180, "icon": 32}
 
 LIGHT = dict(bg="#F4F2FB", bg2="#E9E6F7", ink="#17163F", sub="#5A5880", line="#B9B4E2", main="#3D3BC4",
              accent="#E8A317", eyebrow="#3D3BC4", disc="#FFFFFF")
@@ -457,10 +457,10 @@ def compact_cells(rows):
     for r in rows:
         href = esc(r["href"])
         cells.append(
-            f'<td valign="middle" width="48">{img_tag(r["thumb"], SHOW["icon"], r["title"])}</td>'
-            f'<td valign="middle"><a href="{href}">{esc(r["title"])}</a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td>')
+            f'<td valign="middle" width="50%">{img_tag(r["thumb"], SHOW["icon"], r["title"])}&nbsp;'
+            f'<a href="{href}">{esc(r["title"])}</a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td>')
     if len(cells) % 2:
-        cells.append('<td width="48"></td><td></td>')
+        cells.append('<td width="50%"></td>')
     lines = ["<table width=\"100%\">"]
     for i in range(0, len(cells), 2):
         lines.append("<tr>" + "".join(cells[i:i + 2]) + "</tr>")
