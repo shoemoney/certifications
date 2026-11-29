@@ -427,6 +427,9 @@ def order_issuers(slugs, preferred):
 
 
 # ------------------------------------------------------------------ markdown
+SPACER = '<img src="assets/spacer.svg" width="400" height="1" alt="">'
+
+
 def img_tag(src, width, alt):
     return f'<img src="{esc(src)}" width="{width}" alt="{esc(alt)}">'
 
@@ -439,7 +442,7 @@ def grid_cells(rows, kind):
         cells.append(
             f'<td align="center" valign="top" width="{100 // COLS}%">'
             f'<a href="{href}">{img_tag(r["thumb"], SHOW[kind], alt)}</a><br>'
-            f'<a href="{href}"><b>{esc(r["title"])}</b></a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td>')
+            f'<a href="{href}"><b>{esc(r["title"])}</b></a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub>{SPACER}</td>')
     while len(cells) % COLS:
         cells.append(f'<td width="{100 // COLS}%"></td>')
     lines = ["<table width=\"100%\">"]
@@ -508,7 +511,7 @@ def index_table(items, label):
         cells.append(
             f'<td align="center" valign="top" width="{100 // COLS}%">'
             f'<a href="{a}"><img src="assets/issuers/{plat}.svg" width="52" alt=""></a><br>'
-            f'<a href="{a}"><b>{esc(name_of(plat))}</b></a><br><sub>{cnt} {label}</sub></td>')
+            f'<a href="{a}"><b>{esc(name_of(plat))}</b></a><br><sub>{cnt} {label if cnt != 1 else label[:-1]}</sub>{SPACER}</td>')
     while len(cells) % COLS:
         cells.append(f'<td width="{100 // COLS}%"></td>')
     lines = ['<table width="100%">']
@@ -624,6 +627,7 @@ def build(out):
     md += [picture("rule", "", "100%"), "",
            f'<p align="center"><sub>{esc(OWNER)}&nbsp;·&nbsp;latest credential {month(latest)}&nbsp;·&nbsp;'
            f'<a href="{LIVE_WALL}">shoemoney.com</a></sub></p>', ""]
+    write_text(out / "assets/spacer.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>\n', kept)
     write_text(out / "README.md", "\n".join(md), kept)
 
     # --- remove files we no longer produce
