@@ -18,7 +18,7 @@
 <details>
 <summary><b>Browse all 20 issuers</b></summary>
 <br>
-<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(10) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(11) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(17) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(65) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#nginx">Nginx</a>&nbsp;(1)</p>
+<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(10) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(11) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(17) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(65) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#f5-nginx">F5&nbsp;NGINX</a>&nbsp;(1)</p>
 <p><b>Certificates (PDF)</b><br><a href="#elastic">Elastic</a>&nbsp;(35) · <a href="#palo-alto-networks">Palo&nbsp;Alto&nbsp;Networks</a>&nbsp;(6)</p>
 </details>
 
@@ -696,12 +696,12 @@
 </table>
 
 
-### Nginx
+### F5 NGINX
 
 <sub>1 credential&nbsp;·&nbsp;Nov 2026</sub>
 
 <table>
-<tr><td align="center" valign="top" colspan="2" width="820"><a href="https://education.f5.com/pdf/course/id/221063"><img src="badges/nginx/getting-started-with-f5-nginxaas-0ec312-2ca80e31.webp" width="140" alt="Getting Started with F5 NGINXaaS, Nginx"></a><br><a href="https://education.f5.com/pdf/course/id/221063"><b>Getting Started with F5 NGINXaaS</b></a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td align="center" valign="top" colspan="2" width="820"><a href="https://education.f5.com/pdf/course/id/221063"><img src="badges/nginx/getting-started-with-f5-nginxaas-0ec312-2ca80e31.webp" width="140" alt="Getting Started with F5 NGINXaaS, F5 NGINX"></a><br><a href="https://education.f5.com/pdf/course/id/221063"><b>Getting Started with F5 NGINXaaS</b></a><br><sub>29 Nov 2026</sub></td></tr>
 </table>
 
 
