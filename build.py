@@ -444,7 +444,7 @@ def grid_cells(rows, kind):
             f'<a href="{href}">{img_tag(r["thumb"], SHOW[kind], alt)}</a><br>'
             f'<a href="{href}"><b>{esc(r["title"])}</b></a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub>{SPACER}</td>')
     while len(cells) % COLS:
-        cells.append(f'<td width="{100 // COLS}%"></td>')
+        cells.append(f'<td width="{100 // COLS}%">{SPACER}</td>')
     lines = ["<table width=\"100%\">"]
     for i in range(0, len(cells), COLS):
         lines.append("<tr>" + "".join(cells[i:i + COLS]) + "</tr>")
@@ -513,7 +513,7 @@ def index_table(items, label):
             f'<a href="{a}"><img src="assets/issuers/{plat}.svg" width="52" alt=""></a><br>'
             f'<a href="{a}"><b>{esc(name_of(plat))}</b></a><br><sub>{cnt} {label if cnt != 1 else label[:-1]}</sub>{SPACER}</td>')
     while len(cells) % COLS:
-        cells.append(f'<td width="{100 // COLS}%"></td>')
+        cells.append(f'<td width="{100 // COLS}%">{SPACER}</td>')
     lines = ['<table width="100%">']
     for i in range(0, len(cells), COLS):
         lines.append("<tr>" + "".join(cells[i:i + COLS]) + "</tr>")
