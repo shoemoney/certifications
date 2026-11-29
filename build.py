@@ -58,12 +58,12 @@ ORDER = ["anthropic", "openai", "huggingface", "langchain", "databricks", "micro
 PDF_ISSUERS = ["elastic", "paloalto"]
 SKIP_WITHOUT_IMAGE = {"udemy"}
 COMPACT = {"microsoft"}            # small icons, two per row
-PREVIEW = 9                        # credentials shown before the collapsible
-COLS = 3
-BADGE_CANVAS = (288, 192)          # shown at half size
-PDF_CANVAS = (360, 240)
+FEATURED = 4                      # cards with images before the collapsible
+SHOW_ALL = 6                       # at or below this, no collapsible
+BADGE_CANVAS = (320, 224)          # shown at half size
+PDF_CANVAS = (320, 224)
 ICON_CANVAS = (96, 96)
-SHOW = {"badge": 144, "pdf": 180, "icon": 32}
+SHOW = {"badge": 140, "pdf": 150, "icon": 32, "small": 56}
 
 LIGHT = dict(bg="#F4F2FB", bg2="#E9E6F7", ink="#17163F", sub="#5A5880", line="#B9B4E2", main="#3D3BC4",
              accent="#E8A317", eyebrow="#3D3BC4", disc="#FFFFFF")
@@ -213,33 +213,6 @@ def header_svg(p, total, issuers):
 '''
 
 
-def banner_svg(p, title, sub, count):
-    W, H = 1280, 110
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}, {esc(count)}">
-<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{p['bg2']}"/><stop offset="1" stop-color="{p['bg']}"/></linearGradient></defs>
-<g clip-path="url(#c)">
-<rect width="{W}" height="{H}" fill="url(#g)"/>
-{rosette(1190, 55, 160, 40, 0.3, p['line'], 0.6)}
-{lace(1190, 55, 101, 37, 50, p['accent'], 0.55)}
-{waves(0, W, 96, 4, 120, p['main'], 0.5, 0.8, 2)}
-<rect x="48" y="26" width="5" height="46" fill="{p['accent']}"/>
-<text x="72" y="52" font-family="{SERIF}" font-size="36" font-weight="700" fill="{p['ink']}">{esc(title)}</text>
-<text x="72" y="74" font-family="{MONOF}" font-size="13" letter-spacing="3" fill="{p['sub']}">{esc(sub.upper())}</text>
-<text x="1120" y="64" text-anchor="end" font-family="{SERIF}" font-size="38" font-style="italic" fill="{p['main']}">{esc(count)}</text>
-</g>
-</svg>
-'''
-
-
-def rule_svg(p):
-    W, H = 1280, 28
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" aria-hidden="true">'
-            f'{waves(0, W, 14, 6, 140, p["main"], 0.55, 0.9, 3)}'
-            f'<rect x="{W // 2 - 4}" y="10" width="8" height="8" transform="rotate(45 {W // 2} 14)" fill="{p["accent"]}"/>'
-            f'</svg>\n')
-
-
 def tile_svg(idx, mono):
     a, b = TILES[idx % len(TILES)]
     size = 38 if len(mono) <= 2 else 30
@@ -284,6 +257,13 @@ def _load_image(src):
             shutil.rmtree(tmp, ignore_errors=True)
     with Image.open(src) as im:
         return im.convert("RGBA")
+
+
+def crop_cert(im, plat):
+    """Neo4j images are full-page screenshots: keep only the certificate card."""
+    if plat == "neo4j" and im.size == (2560, 1600):
+        return im.crop((63, 400, 2497, 1600))
+    return im
 
 
 def fit(im, size, frame=True):
@@ -427,45 +407,69 @@ def order_issuers(slugs, preferred):
 
 
 # ------------------------------------------------------------------ markdown
-SPACER = '<img src="assets/spacer.svg" width="400" height="1" alt="">'
+def display_title(t):
+    return t.replace(" \u2014 ", ": ").replace("\u2014", ":")
 
 
 def img_tag(src, width, alt):
     return f'<img src="{esc(src)}" width="{width}" alt="{esc(alt)}">'
 
 
-def grid_cells(rows, kind):
-    cells = []
-    for r in rows:
-        href = esc(r["href"])
-        alt = f'{r["title"]}, {name_of(r["platform"])}'
-        cells.append(
-            f'<td align="center" valign="top" width="{100 // COLS}%">'
-            f'<a href="{href}">{img_tag(r["thumb"], SHOW[kind], alt)}</a><br>'
-            f'<a href="{href}"><b>{esc(r["title"])}</b></a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub>{SPACER}</td>')
-    while len(cells) % COLS:
-        cells.append(f'<td width="{100 // COLS}%">{SPACER}</td>')
-    lines = ["<table width=\"100%\">"]
-    for i in range(0, len(cells), COLS):
-        lines.append("<tr>" + "".join(cells[i:i + COLS]) + "</tr>")
+def feature_grid(rows, kind):
+    """Two columns. An odd last card spans both so no empty bordered cell appears."""
+    lines = ['<table width="100%">']
+    for i in range(0, len(rows), 2):
+        pair = rows[i:i + 2]
+        tds = []
+        for r in pair:
+            href = esc(r["href"])
+            alt = f'{display_title(r["title"])}, {name_of(r["platform"])}'
+            span = ' colspan="2"' if len(pair) == 1 else ""
+            width = "" if len(pair) == 1 else ' width="50%"'
+            tds.append(
+                f'<td align="center" valign="top"{span}{width}>'
+                f'<a href="{href}">{img_tag(r["thumb"], SHOW[kind], alt)}</a><br>'
+                f'<a href="{href}"><b>{esc(display_title(r["title"]))}</b></a><br>'
+                f'<sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td>')
+        lines.append("<tr>" + "".join(tds) + "</tr>")
     lines.append("</table>")
     return "\n".join(lines)
 
 
-def compact_cells(rows):
-    cells = []
+def compact_rows(rows, kind):
+    """Single column, one small badge, the linked title and the date per row."""
+    lines = ['<table width="100%">']
     for r in rows:
         href = esc(r["href"])
-        cells.append(
-            f'<td valign="middle" width="50%">{img_tag(r["thumb"], SHOW["icon"], r["title"])}&nbsp;'
-            f'<a href="{href}">{esc(r["title"])}</a><br><sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td>')
-    if len(cells) % 2:
-        cells.append('<td width="50%"></td>')
-    lines = ["<table width=\"100%\">"]
-    for i in range(0, len(cells), 2):
-        lines.append("<tr>" + "".join(cells[i:i + 2]) + "</tr>")
+        alt = f'{display_title(r["title"])}, {name_of(r["platform"])}'
+        lines.append(
+            f'<tr><td valign="middle"><a href="{href}">{img_tag(r["thumb"], SHOW["small"], alt)}</a>&nbsp;'
+            f'<a href="{href}">{esc(display_title(r["title"]))}</a><br>'
+            f'<sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td></tr>')
     lines.append("</table>")
     return "\n".join(lines)
+
+
+MS_GROUPS = [
+    ("Responsible AI", ("responsible",)),
+    ("Security and compliance", ("security", "defender", "purview", "entra", "sensitivity", "permissions", "secure",
+                                 "protect", "zero-trust", "threat", "guardrails", "identity", "compliance")),
+    ("Copilot Studio", ("copilot studio",)),
+    ("Microsoft 365 Copilot and Agent 365", ("365", "copilot", "declarative", "custom engine", "dynamics")),
+    ("Azure and Foundry", ("foundry", "azure", "multi-agent", "a2a", "mcp", "observability")),
+    ("Machine learning and data", ("machine learning", "train and evaluate", "python", "data", "classification",
+                                   "retrieval")),
+    ("Developer tools and DevOps", ("github", "devops", "ci/cd", "prompt engineering")),
+]
+MS_OTHER = "Agent strategy and fundamentals"
+
+
+def ms_group(title):
+    t = title.lower()
+    for name, keys in MS_GROUPS:
+        if any(k in t for k in keys):
+            return name
+    return MS_OTHER
 
 
 def picture(name, alt, width="100%"):
@@ -473,7 +477,7 @@ def picture(name, alt, width="100%"):
             f'<img src="assets/{name}-light.svg" alt="{esc(alt)}" width="{width}">\n</picture>')
 
 
-def section(plat, rows, kind, verify_note):
+def section(plat, rows, kind, note, noun):
     name = name_of(plat)
     n = len(rows)
     dated = [r["_date"] for r in rows if r["_date"]]
@@ -482,43 +486,34 @@ def section(plat, rows, kind, verify_note):
         first, last = min(dated), max(dated)
         span = month(last) if month(first) == month(last) else f"{month(first)} to {month(last)}"
     site = SITES.get(plat)
-    meta = f'{n} credential{"s" if n != 1 else ""}' + (f'&nbsp;·&nbsp;{esc(span)}' if span else "")
+    meta = f'{n} {noun}{"s" if n != 1 else ""}' + (f'&nbsp;\u00b7&nbsp;{esc(span)}' if span else "")
     if site:
-        meta += f'&nbsp;·&nbsp;<a href="{esc(site)}">{esc(urlparse(site).netloc)}</a>'
-    out = [f"## {name}", "", f"<sub>{meta}</sub>", ""]
-    if verify_note:
-        out += [f"<sub>{verify_note}</sub>", ""]
-    render = (lambda rs: compact_cells(rs)) if plat in COMPACT else (lambda rs: grid_cells(rs, kind))
+        meta += f'&nbsp;\u00b7&nbsp;<a href="{esc(site)}">{esc(urlparse(site).netloc)}</a>'
+    out = [f"### {name}", "", f"<sub>{meta}</sub>", ""]
+    if note:
+        out += [f"<sub>{note}</sub>", ""]
     if plat in COMPACT:
-        head, rest = [], rows
-    else:
-        head, rest = rows[:PREVIEW], rows[PREVIEW:]
-        if len(rest) <= 2:
-            head, rest = rows, []
-    if head:
-        out += [render(head), ""]
+        groups = {}
+        for r in rows:
+            groups.setdefault(ms_group(r["title"]), []).append(r)
+        order = [g for g, _ in MS_GROUPS] + [MS_OTHER]
+        for g in sorted(groups, key=order.index):
+            gr = groups[g]
+            out += ["<details>", f"<summary><b>{esc(g)}</b>&nbsp;({len(gr)})</summary>", "<br>",
+                    compact_rows(gr, kind), "</details>", ""]
+        return "\n".join(out)
+    head, rest = (rows, []) if n <= SHOW_ALL else (rows[:FEATURED], rows[FEATURED:])
+    out += [feature_grid(head, kind), ""]
     if rest:
-        label = f"Show all {n} credentials" if not head else f"Show the other {len(rest)} credentials"
-        out += ["<details>", f"<summary><b>{label}</b></summary>", "<br>", render(rest), "</details>", ""]
+        out += ["<details>", f"<summary><b>Show the other {len(rest)} {noun}s</b></summary>", "<br>",
+                compact_rows(rest, kind), "</details>", ""]
     return "\n".join(out)
 
 
-def index_table(items, label):
-    """items: list of (plat, count). Mosaic of tiles linking to each section."""
-    cells = []
-    for plat, cnt in items:
-        a = "#" + anchor(name_of(plat))
-        cells.append(
-            f'<td align="center" valign="top" width="{100 // COLS}%">'
-            f'<a href="{a}"><img src="assets/issuers/{plat}.svg" width="52" alt=""></a><br>'
-            f'<a href="{a}"><b>{esc(name_of(plat))}</b></a><br><sub>{cnt} {label if cnt != 1 else label[:-1]}</sub>{SPACER}</td>')
-    while len(cells) % COLS:
-        cells.append(f'<td width="{100 // COLS}%">{SPACER}</td>')
-    lines = ['<table width="100%">']
-    for i in range(0, len(cells), COLS):
-        lines.append("<tr>" + "".join(cells[i:i + COLS]) + "</tr>")
-    lines.append("</table>")
-    return "\n".join(lines)
+def index_text(items, noun):
+    links = [f'<a href="#{anchor(name_of(p))}">{esc(name_of(p)).replace(" ", "&nbsp;")}</a>&nbsp;({c})'
+             for p, c in items]
+    return " \u00b7 ".join(links)
 
 
 def shield(label, value, color):
@@ -547,7 +542,7 @@ def build(out):
         size = ICON_CANVAS if kind == "icon" else BADGE_CANVAS
         if src is not None:
             try:
-                save(fit(load_image(src), size, frame=kind != "icon"), dst, "webp", kept)
+                save(fit(crop_cert(load_image(src), plat), size, frame=kind != "icon"), dst, "webp", kept)
             except Exception as exc:  # unreadable source falls through to an existing copy or the placeholder
                 print(f"warn: {src}: {exc}", file=sys.stderr)
                 src = None
@@ -587,47 +582,38 @@ def build(out):
     # --- art
     for tag, pal in (("light", LIGHT), ("dark", DARK)):
         write_text(out / f"assets/header-{tag}.svg", header_svg(pal, total, len(v_plats) + len(p_plats)), kept)
-        write_text(out / f"assets/rule-{tag}.svg", rule_svg(pal), kept)
-        write_text(out / f"assets/verified-{tag}.svg",
-                   banner_svg(pal, "Verified at the issuer", "Each one opens its public verification page", f"{total} credentials"), kept)
-        write_text(out / f"assets/completion-{tag}.svg",
-                   banner_svg(pal, "Certificates of completion", "The certificate PDF itself, no public page", f"{npdf} certificates"), kept)
-    for i, plat in enumerate(v_plats + p_plats):
-        mono = MONO.get(plat) or "".join(w[0] for w in name_of(plat).split())[:3].upper()
-        write_text(out / f"assets/issuers/{plat}.svg", tile_svg(i, mono), kept)
 
     # --- README
+    grand = total + npdf
     md = [picture("header", f"Certifications of {OWNER}"), "", "# Certifications", "",
-          f'Every credential I have earned, each with a link to verify it at the issuer. '
+          f'{grand} certificates and credentials in all. {total} open a public verification page at the issuer. '
+          f'The other {npdf} come from issuers with no public page, so they link to the certificate PDF. '
           f'The same record lives on my <a href="{LIVE_WALL}">live badge wall</a>.', "",
           '<p align="center">',
           shield("verified credentials", total, "3D3BC4"),
-          shield("issuers", len(v_plats) + len(p_plats), "5B3FD1"),
-          shield("certificate PDFs", npdf, "E8A317"),
-          shield("latest credential", month(latest), "0E8A8C"),
+          shield("certificates", npdf, "E8A317"),
+          shield("total", grand, "5B3FD1"),
+          shield("issuers", len(v_plats) + len(p_plats), "17163F"),
+          shield("latest", month(latest), "0E8A8C"),
           "</p>", "",
-          f'<p align="center"><a href="{LIVE_WALL}"><b>Open the live badge wall</b></a></p>', "",
-          picture("verified", f"Verified at the issuer, {total} credentials"), "",
-          index_table([(p, len(by_plat[p])) for p in v_plats], "credentials"), ""]
+          f'<p align="center"><b>Verified at the issuer</b><br>'
+          f'{index_text([(p, len(by_plat[p])) for p in v_plats], "credential")}</p>', ""]
     if pdf_by:
-        md += [picture("completion", f"Certificates of completion, {npdf} certificates"), "",
-               index_table([(p, len(pdf_by[p])) for p in p_plats], "certificates"), ""]
-    md += [picture("rule", "", "100%"), ""]
+        md += [f'<p align="center"><b>Certificates (PDF)</b><br>'
+               f'{index_text([(p, len(pdf_by[p])) for p in p_plats], "certificate")}</p>', ""]
+    md += ["## Verified at the issuer", ""]
     for p in v_plats:
         note = None
         if p == "microsoft":
             note = ("Microsoft lists every achievement on one public profile, so each link below opens "
                     f'<a href="{esc(by_plat[p][0]["url"])}">that profile</a>.')
-        md += [section(p, sort_rows(by_plat[p]), "badge", note), ""]
+        md += [section(p, sort_rows(by_plat[p]), "badge", note, "credential"), ""]
     if pdf_by:
-        md += [picture("completion", f"Certificates of completion, {npdf} certificates"), "",
+        md += ["## Certificates of completion", "",
                "These issuers do not publish a verification page, so each card opens the certificate PDF.", ""]
         for p in p_plats:
-            md += [section(p, sort_rows(pdf_by[p]), "pdf", None), ""]
-    md += [picture("rule", "", "100%"), "",
-           f'<p align="center"><sub>{esc(OWNER)}&nbsp;·&nbsp;latest credential {month(latest)}&nbsp;·&nbsp;'
-           f'<a href="{LIVE_WALL}">shoemoney.com</a></sub></p>', ""]
-    write_text(out / "assets/spacer.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>\n', kept)
+            md += [section(p, sort_rows(pdf_by[p]), "pdf", None, "certificate"), ""]
+    md += [f'<p align="center"><sub>{esc(OWNER)}&nbsp;\u00b7&nbsp;latest credential {month(latest)}</sub></p>', ""]
     write_text(out / "README.md", "\n".join(md), kept)
 
     # --- remove files we no longer produce
