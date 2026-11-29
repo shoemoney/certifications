@@ -1,24 +1,24 @@
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark-7f141164.svg">
-<source media="(max-width: 600px)" srcset="assets/header-narrow-light-4cd1683b.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-2295192b.svg">
-<img src="assets/header-light-181e711b.svg" alt="Certifications of Jeremy “ShoeMoney” Schoemaker" width="100%">
+<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark-6c1445f1.svg">
+<source media="(max-width: 600px)" srcset="assets/header-narrow-light-14eb0c2a.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-c92ef76e.svg">
+<img src="assets/header-light-0125e081.svg" alt="Certifications of Jeremy “ShoeMoney” Schoemaker" width="100%">
 </picture>
 
 # Certifications
 
-545 certificates and credentials in all, 504 with a public verification page at the issuer and 41 as certificate PDFs. The same record lives on my <a href="https://shoemoney.com/#certificates">live badge wall</a>.
+553 certificates and credentials in all, 512 with a public verification page at the issuer and 41 as certificate PDFs. The same record lives on my <a href="https://shoemoney.com/#certificates">live badge wall</a>.
 
 <p align="center">
-<img alt="504 verified credentials" src="https://img.shields.io/badge/verified%20credentials-504-3D3BC4?style=for-the-badge&labelColor=17163F">
+<img alt="512 verified credentials" src="https://img.shields.io/badge/verified%20credentials-512-3D3BC4?style=for-the-badge&labelColor=17163F">
 <img alt="41 certificates" src="https://img.shields.io/badge/certificates-41-E8A317?style=for-the-badge&labelColor=17163F">
 <img alt="Nov 2026 latest" src="https://img.shields.io/badge/latest-Nov%202026-0E8A8C?style=for-the-badge&labelColor=17163F">
 </p>
 
 <details>
-<summary><b>Browse all 20 issuers</b></summary>
+<summary><b>Browse all 21 issuers</b></summary>
 <br>
-<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(27) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(40) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(20) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(100) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#f5-nginx">F5&nbsp;NGINX</a>&nbsp;(1)</p>
+<p><b>Verified at the issuer</b><br><a href="#anthropic-academy">Anthropic&nbsp;Academy</a>&nbsp;(23) · <a href="#openai-academy">OpenAI&nbsp;Academy</a>&nbsp;(14) · <a href="#hugging-face">Hugging&nbsp;Face</a>&nbsp;(6) · <a href="#langchain-academy">LangChain&nbsp;Academy</a>&nbsp;(16) · <a href="#databricks-academy">Databricks&nbsp;Academy</a>&nbsp;(13) · <a href="#microsoft-learn">Microsoft&nbsp;Learn</a>&nbsp;(150) · <a href="#linux-foundation">Linux&nbsp;Foundation</a>&nbsp;(28) · <a href="#snowflake">Snowflake</a>&nbsp;(1) · <a href="#neo4j-graphacademy">Neo4j&nbsp;GraphAcademy</a>&nbsp;(11) · <a href="#datadog-learning-center">Datadog&nbsp;Learning&nbsp;Center</a>&nbsp;(40) · <a href="#amd-ai-academy">AMD&nbsp;AI&nbsp;Academy</a>&nbsp;(17) · <a href="#ibm-skillsbuild">IBM&nbsp;SkillsBuild</a>&nbsp;(20) · <a href="#sap-learning">SAP&nbsp;Learning</a>&nbsp;(17) · <a href="#salesforce-trailhead">Salesforce&nbsp;Trailhead</a>&nbsp;(100) · <a href="#analytics-vidhya">Analytics&nbsp;Vidhya</a>&nbsp;(43) · <a href="#hp-life">HP&nbsp;LIFE</a>&nbsp;(4) · <a href="#bluedot-impact">BlueDot&nbsp;Impact</a>&nbsp;(1) · <a href="#f5-nginx">F5&nbsp;NGINX</a>&nbsp;(1) · <a href="#mongodb-university">MongoDB&nbsp;University</a>&nbsp;(7)</p>
 <p><b>Certificates (PDF)</b><br><a href="#elastic">Elastic</a>&nbsp;(35) · <a href="#palo-alto-networks">Palo&nbsp;Alto&nbsp;Networks</a>&nbsp;(6)</p>
 </details>
 
@@ -375,7 +375,7 @@
 
 ### Linux Foundation
 
-<sub>27 credentials&nbsp;·&nbsp;Nov 2026&nbsp;·&nbsp;<a href="https://training.linuxfoundation.org">training.linuxfoundation.org</a></sub>
+<sub>28 credentials&nbsp;·&nbsp;Nov 2026&nbsp;·&nbsp;<a href="https://training.linuxfoundation.org">training.linuxfoundation.org</a></sub>
 
 <table>
 <tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/92d2ef51-291c-49aa-87eb-fce3281412f7/public_url"><img src="badges/linuxfoundation/a-beginner-s-guide-to-linux-kernel-developme-8d3546-5f6b5cbb.webp" width="140" alt="A Beginner’s Guide to Linux Kernel Development (LFD103), Linux Foundation"></a><br><a href="https://www.credly.com/badges/92d2ef51-291c-49aa-87eb-fce3281412f7/public_url"><b>A Beginner’s Guide to Linux Kernel Development…</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/57edbb0f-6862-4a67-8915-9afb931ebc6a/public_url"><img src="badges/linuxfoundation/a-beginner-s-guide-to-open-source-software-d-bc085d-bbcf9c77.webp" width="140" alt="A Beginner’s Guide to Open Source Software Development (LFD102), Linux Foundation"></a><br><a href="https://www.credly.com/badges/57edbb0f-6862-4a67-8915-9afb931ebc6a/public_url"><b>A Beginner’s Guide to Open Source Software…</b></a><br><sub>29 Nov 2026</sub></td></tr>
@@ -383,11 +383,12 @@
 </table>
 
 <details>
-<summary><b>Show the other 23 credentials</b></summary>
+<summary><b>Show the other 24 credentials</b></summary>
 <br>
 <table>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/d10ad5d5-e95a-4eae-9a67-1b1216a6de23/public_url"><img src="badges/linuxfoundation/developing-secure-software-lfd121-aa3449-m-90ae7437.webp" width="40" alt="Developing Secure Software (LFD121), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/d10ad5d5-e95a-4eae-9a67-1b1216a6de23/public_url">Developing Secure Software (LFD121)</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/56d7519e-8856-4da8-91e5-bc445731edfd/public_url"><img src="badges/linuxfoundation/ethics-for-open-source-development-lfc104-ce5cbc-m-3f5551e6.webp" width="40" alt="Ethics for Open Source Development (LFC104), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/56d7519e-8856-4da8-91e5-bc445731edfd/public_url">Ethics for Open Source Development (LFC104)</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/6b090a94-c2f3-4d80-b172-637a18e22e97/public_url"><img src="badges/linuxfoundation/getting-started-with-rust-lfel1002-bb8f23-m-e07c2cbb.webp" width="40" alt="Getting Started with Rust (LFEL1002), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/6b090a94-c2f3-4d80-b172-637a18e22e97/public_url">Getting Started with Rust (LFEL1002)</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/675ec0bd-2c3e-4736-bcf5-278b7d071dce/public_url"><img src="badges/linuxfoundation/implementing-open-source-license-compliance--466c96-m-9b8c57e5.webp" width="40" alt="Implementing Open Source License Compliance Management (LFC194), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/675ec0bd-2c3e-4736-bcf5-278b7d071dce/public_url">Implementing Open Source License Compliance Management (LFC194)</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/db0b6b4e-af59-4c71-8e4d-fb3531fd49ad/public_url"><img src="badges/linuxfoundation/introduction-to-devsecops-for-managers-lfs18-eaf0d2-m-4d35b4c6.webp" width="40" alt="Introduction to DevSecOps for Managers (LFS180), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/db0b6b4e-af59-4c71-8e4d-fb3531fd49ad/public_url">Introduction to DevSecOps for Managers (LFS180)</a><br><sub>29 Nov 2026</sub></td></tr>
 <tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/7f9486b9-8b50-4cb9-8209-a9576c4d8d8f/public_url"><img src="badges/linuxfoundation/introduction-to-javascript-security-lfs184-0790df-m-c87ac649.webp" width="40" alt="Introduction to JavaScript Security (LFS184), Linux Foundation"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/7f9486b9-8b50-4cb9-8209-a9576c4d8d8f/public_url">Introduction to JavaScript Security (LFS184)</a><br><sub>29 Nov 2026</sub></td></tr>
@@ -787,6 +788,26 @@
 <table>
 <tr><td align="center" valign="top" colspan="2" width="820"><a href="https://education.f5.com/pdf/course/id/221063"><img src="badges/nginx/getting-started-with-f5-nginxaas-0ec312-2ca80e31.webp" width="140" alt="Getting Started with F5 NGINXaaS, F5 NGINX"></a><br><a href="https://education.f5.com/pdf/course/id/221063"><b>Getting Started with F5 NGINXaaS</b></a><br><sub>29 Nov 2026</sub></td></tr>
 </table>
+
+
+### MongoDB University
+
+<sub>7 credentials&nbsp;·&nbsp;Nov 2026</sub>
+
+<table>
+<tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/e4d3611d-978e-4c69-9958-8c2a87e42802"><img src="badges/mongodb/agility-and-velocity-how-mongodb-helps-deliv-dded04-4b1bcec6.webp" width="140" alt="Agility and Velocity: How MongoDB Helps Deliver New Features Faster, MongoDB University"></a><br><a href="https://www.credly.com/badges/e4d3611d-978e-4c69-9958-8c2a87e42802"><b>Agility and Velocity</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/0b8090b8-8e74-46db-8fee-1e5f532368f0"><img src="badges/mongodb/ai-and-innovation-how-mongodb-enables-a-resi-244a87-72f0f65e.webp" width="140" alt="AI and Innovation: How MongoDB Enables a Resilient AI Strategy, MongoDB University"></a><br><a href="https://www.credly.com/badges/0b8090b8-8e74-46db-8fee-1e5f532368f0"><b>AI and Innovation</b></a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><img src="badges/mongodb/building-ai-agents-with-mongodb-571624-da215e15.webp" width="140" alt="Building AI Agents with MongoDB, MongoDB University"></a><br><a href="https://www.credly.com/badges/0ac999d3-2138-4332-915d-5e22e73159d6"><b>Building AI Agents with MongoDB</b></a><br><sub>29 Nov 2026</sub></td><td align="center" valign="top" width="410"><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744"><img src="badges/mongodb/mongodb-9-0-overview-4d8e63-0428e22b.webp" width="140" alt="MongoDB 9.0 Overview, MongoDB University"></a><br><a href="https://www.credly.com/badges/11af1827-9220-49d5-872c-21f79489d744"><b>MongoDB 9.0 Overview</b></a><br><sub>29 Nov 2026</sub></td></tr>
+</table>
+
+<details>
+<summary><b>Show the other 3 credentials</b></summary>
+<br>
+<table>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/752e38e3-d1f1-47e1-bc2c-cce932e74028/public_url"><img src="badges/mongodb/mongodb-overview-core-concepts-and-architect-db177a-m-7e81150c.webp" width="40" alt="MongoDB Overview: Core Concepts and Architecture, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/752e38e3-d1f1-47e1-bc2c-cce932e74028/public_url">MongoDB Overview: Core Concepts and Architecture</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/a11933d8-f13b-4f1d-99f5-480489b0b2fe"><img src="badges/mongodb/reliability-and-availability-how-mongodb-ens-e31683-m-298cb964.webp" width="40" alt="Reliability and Availability: How MongoDB ensures Business Continuity, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/a11933d8-f13b-4f1d-99f5-480489b0b2fe">Reliability and Availability: How MongoDB ensures Business Continuity</a><br><sub>29 Nov 2026</sub></td></tr>
+<tr><td width="64" align="center" valign="middle"><a href="https://www.credly.com/badges/568bf2ee-52b7-4a72-85c7-23d469476470"><img src="badges/mongodb/scale-and-adapt-how-mongodb-future-proofs-yo-2f6fa3-m-32755375.webp" width="40" alt="Scale and Adapt: How MongoDB future-proofs your business for massive growth, MongoDB University"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td width="756" valign="middle"><a href="https://www.credly.com/badges/568bf2ee-52b7-4a72-85c7-23d469476470">Scale and Adapt: How MongoDB future-proofs your business for massive growth</a><br><sub>29 Nov 2026</sub></td></tr>
+</table>
+</details>
 
 
 ## Certificates of completion

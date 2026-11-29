@@ -35,7 +35,7 @@ NAMES = {
     "datadog": "Datadog Learning Center", "amd": "AMD AI Academy", "ibm": "IBM SkillsBuild",
     "sap": "SAP Learning", "trailhead": "Salesforce Trailhead", "analyticsvidhya": "Analytics Vidhya",
     "hplife": "HP LIFE", "bluedot": "BlueDot Impact", "udemy": "Udemy",
-    "elastic": "Elastic", "paloalto": "Palo Alto Networks", "nginx": "F5 NGINX",
+    "elastic": "Elastic", "paloalto": "Palo Alto Networks", "nginx": "F5 NGINX", "mongodb": "MongoDB University",
 }
 SITES = {
     "anthropic": "https://anthropic.skilljar.com", "openai": "https://academy.openai.com",
