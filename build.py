@@ -63,7 +63,8 @@ SHOW_ALL = 6                       # at or below this, no collapsible
 BADGE_CANVAS = (320, 224)          # shown at half size
 PDF_CANVAS = (320, 224)
 ICON_CANVAS = (96, 96)
-SHOW = {"badge": 140, "pdf": 150, "icon": 32, "small": 56}
+SHOW = {"badge": 140, "pdf": 150, "icon": 32, "small": 64, "tiny": 36}
+GROUP_MAX = 24                     # larger Microsoft groups are split into parts
 
 LIGHT = dict(bg="#F4F2FB", bg2="#E9E6F7", ink="#17163F", sub="#5A5880", line="#B9B4E2", main="#3D3BC4",
              accent="#E8A317", eyebrow="#3D3BC4", disc="#FFFFFF")
@@ -440,14 +441,14 @@ def feature_grid(rows, kind):
     return "\n".join(lines)
 
 
-def compact_rows(rows, kind):
+def compact_rows(rows, kind, width="small"):
     """Single column, one small badge, the linked title and the date per row."""
     lines = ['<table width="100%">']
     for r in rows:
         href = esc(r["href"])
         alt = f'{display_title(r["title"])}, {name_of(r["platform"])}'
         lines.append(
-            f'<tr><td valign="middle"><a href="{href}">{img_tag(r["thumb"], SHOW["small"], alt)}</a>&nbsp;'
+            f'<tr><td valign="middle"><a href="{href}">{img_tag(r["thumb"], SHOW[width], alt)}</a>&nbsp;'
             f'<a href="{href}">{esc(display_title(r["title"]))}</a><br>'
             f'<sub>{day(r["_date"]) if r["_date"] else "&nbsp;"}</sub></td></tr>')
     lines.append("</table>")
@@ -503,8 +504,13 @@ def section(plat, rows, kind, note, noun):
         order = [g for g, _ in MS_GROUPS] + [MS_OTHER]
         for g in sorted(groups, key=order.index):
             gr = groups[g]
-            out += ["<details>", f"<summary><b>{esc(g)}</b>&nbsp;({len(gr)})</summary>", "<br>",
-                    compact_rows(gr, kind), "</details>", ""]
+            parts = max(1, -(-len(gr) // GROUP_MAX))
+            size = -(-len(gr) // parts)
+            for i in range(parts):
+                chunk = gr[i * size:(i + 1) * size]
+                label = esc(g) + (f", part {i + 1} of {parts}" if parts > 1 else "")
+                out += ["<details>", f"<summary><b>{label}</b>&nbsp;({len(chunk)})</summary>", "<br>",
+                        compact_rows(chunk, kind, "tiny"), "</details>", ""]
         return "\n".join(out)
     head, rest = (rows, []) if n <= SHOW_ALL else (rows[:FEATURED], rows[FEATURED:])
     out += [feature_grid(head, kind), ""]
